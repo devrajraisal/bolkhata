@@ -1,5 +1,11 @@
-// Day 2 (22 Dec): Roman Urdu / English parsing (LLM structured extraction).
-// Hour 1 intentionally ships typed entry only — no parser work tonight.
+// Sale parsing entry point.
+// Shipped path: the offline rule-based parser (fallbackParser) — it runs
+// entirely on the shopkeeper's phone, needs no network and no API key.
+// An LLM structured-extraction path can slot in ahead of it later; the
+// confirm screen always shows the parsed result before anything saves,
+// so a wrong parse can never silently enter the ledger.
+import { fallbackParseSale } from "./fallbackParser";
+
 export type ParsedSale = {
   customer: string;
   detail: string;
@@ -7,6 +13,6 @@ export type ParsedSale = {
   status: "credit" | "paid";
 };
 
-export function parseSale(_text: string): ParsedSale | null {
-  return null;
+export function parseSale(text: string): ParsedSale | null {
+  return fallbackParseSale(text);
 }

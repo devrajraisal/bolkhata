@@ -21,7 +21,7 @@ export default function App() {
           <Route path="/follow-ups" element={<FollowUps />} />
         </Routes>
         <footer className="foot">
-          ForgeHacks Dec 2026 · AI for Social Good · Hour 1 skeleton (20 Dec).
+          ForgeHacks Dec 2026 · AI for Social Good · Voice entry live (20 Dec).
           Demo rows are labelled DEMO.
         </footer>
       </div>

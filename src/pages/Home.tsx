@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { demoEntries, type LedgerEntry } from "../data/sampleData";
 import { EntryForm } from "../components/EntryForm";
 import { LedgerList } from "../components/LedgerList";
+import { VoiceEntry } from "../components/VoiceEntry";
 
 export function Home() {
   const [entries, setEntries] = useState<LedgerEntry[]>(demoEntries);
@@ -15,6 +16,7 @@ export function Home() {
 
   return (
     <main>
+      <VoiceEntry onAdd={(entry) => setEntries((prev) => [entry, ...prev])} />
       <EntryForm onAdd={(entry) => setEntries((prev) => [entry, ...prev])} />
       <section className="card" aria-label="Ledger">
         <div className="row between">

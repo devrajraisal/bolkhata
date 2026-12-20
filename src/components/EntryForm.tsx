@@ -78,7 +78,7 @@ export function EntryForm({
         Add to ledger
       </button>
       <p className="muted small">
-        Voice entry arrives on Day 2. Tonight: typed entry only.
+        Ye manual form hai — upar "Bol ke likho" se bol kar bhi entry ho sakti hai.
       </p>
     </section>
   );
