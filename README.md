@@ -6,7 +6,7 @@ amount and paid/credit status, shows a one-tap confirm screen, and saves only af
 confirmation. It tracks dues per customer and ranks follow-ups with a transparent
 score plus a ready WhatsApp reminder draft.
 
-**Live demo:** LIVE_URL_PENDING
+**Live demo:** https://bolkhata-blue.vercel.app
 **Devpost:** https://devpost.com/software/bolkhata-ew0sn2
 **Built at:** ForgeHacks December 2026 (AI for Social Good track), solo by Devraj Raisal.
 Build window: 20 Dec 2026 22:00 PKT to 27 Dec 2026 22:00 PKT. Hour 1 (20 Dec) ships the ledger skeleton below.
