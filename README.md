@@ -1,0 +1,56 @@
+# BolKhata — Speak the sale, BolKhata writes the ledger
+
+A voice-first bookkeeping assistant for small shops in Pakistan. The shopkeeper speaks
+or types a sale in Roman Urdu or English; BolKhata parses it into customer, items,
+amount and paid/credit status, shows a one-tap confirm screen, and saves only after
+confirmation. It tracks dues per customer and ranks follow-ups with a transparent
+score plus a ready WhatsApp reminder draft.
+
+**Live demo:** LIVE_URL_PENDING
+**Devpost:** https://devpost.com/software/bolkhata-ew0sn2
+**Built at:** ForgeHacks December 2026 (AI for Social Good track), solo by Devraj Raisal.
+Build window: 20 Dec 2026 22:00 PKT to 27 Dec 2026 22:00 PKT. Hour 1 (20 Dec) ships the ledger skeleton below.
+
+## Try it in 30 seconds
+1. Open the live demo (sample data loads automatically, labelled DEMO).
+2. Type a sale: customer name + amount, choose Udhar or Paid, tap Add to ledger.
+3. From 22 Dec: tap the mic and say "Ali ne 500 ki cheeni li, udhar likh do", check the confirm card, save.
+4. From 23 Dec: open Follow-ups to see the ranked reminder list.
+
+## How it works
+- Speech: Web Speech API with a text fallback on every screen (Day 2).
+- Parsing: LLM structured extraction + a rule-based fallback parser, offline-safe (Day 2).
+- Trust: nothing saves without human confirmation; every field is one-tap editable.
+- Follow-up score: overdue days + amount + payment behaviour, shown in plain words (Day 3).
+
+## The problem
+Millions of small shops in Pakistan and similar markets run customer credit on paper notebooks. Entries get lost, totals are wrong, and chasing dues is awkward and slow. Existing accounting apps assume English fluency, typing speed, and accounting vocabulary — exactly what a busy shopkeeper does not have at the counter.
+
+## What was built during ForgeHacks
+Hour 1 (20 Dec 2026): React + TypeScript + Vite shell, ledger list with DEMO rows, typed sale entry, routing, this README, public repo and live deploy. Voice input, Roman Urdu parsing (LLM + fallback), confirm flow, follow-up ranking UI and WhatsApp drafts follow on 22–23 Dec. The underlying ledger data model and scoring approach were adapted from Khata Agent, an earlier demo by the same author; the voice-first entry flow, dues view and WhatsApp share in this repo are new this week. The commit history shows the build day by day.
+
+## Week plan
+- 20 Dec: repo + ledger skeleton + typed entry (Hour 1, hard stop 23:30 PKT)
+- 21 Dec: MUET trip day — parser evening only if energy allows
+- 22 Dec: voice entry (Web Speech API) + Roman Urdu input handling
+- 23 Dec: dues view + WhatsApp share
+- 24 Dec: polish + demo data + screenshots
+- 25 Dec: demo video (≤3 min) + Devpost story
+- 27 Dec: submit by 20:00 PKT
+
+## Tomorrow (21 Dec) — 3 tasks
+1. MUET trip first (6:30 AM bus): MOI, transcripts, referees. Send photos of stamped papers the same day.
+2. Evening only, if energy allows: 30-min ledger logic (per-customer balances from entries).
+3. No parser marathon tonight after the bus day. Parser pass bar (12/15 sentences) moves to 22 Dec with voice.
+
+## Run locally
+npm install && npm run dev
+
+## Tech
+React + TypeScript (Vite) + react-router-dom. Runs in the browser; demo data is labelled DEMO. No customer data leaves the device in this hackathon build.
+
+## About the builder
+Devraj Raisal — final-year Software Engineering student, MUET SZAB Khairpur, Pakistan. I build software for shops that still run on paper. Portfolio: https://devrajraisal.dev · GitHub: https://github.com/devrajraisal
+
+## License
+MIT
