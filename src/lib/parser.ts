@@ -5,6 +5,7 @@
 // confirm screen always shows the parsed result before anything saves,
 // so a wrong parse can never silently enter the ledger.
 import { fallbackParseSale } from "./fallbackParser";
+import { traceParse } from "./sentry";
 
 export type ParsedSale = {
   customer: string;
@@ -13,6 +14,6 @@ export type ParsedSale = {
   status: "credit" | "paid";
 };
 
-export function parseSale(text: string): ParsedSale | null {
-  return fallbackParseSale(text);
+export function parseSale(text: string, conversationId = ""): ParsedSale | null {
+  return traceParse(text, conversationId, () => fallbackParseSale(text));
 }

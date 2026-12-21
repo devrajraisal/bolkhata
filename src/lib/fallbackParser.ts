@@ -13,7 +13,12 @@ const NUMBER_WORDS: Record<string, number> = {
   saath: 60, sattar: 70, assi: 80, nabbe: 90,
 };
 
-const PAID_WORDS = ["paid", "cash", "naqd", "nagad", "de diye", "de diya", "mil gaye", "mil gaya"];
+const PAID_WORDS = [
+  "paid", "cash", "naqd", "nagad", "de diye", "de diya", "mil gaye", "mil gaya",
+  "diye", "diya", // standalone past tense: "400 diye" = paid 400
+  // Repayments are money coming back, not a new credit sale.
+  "wapas", "wapis", "ada kar", "ada kiye", "jama kar", "jama kiye",
+];
 
 // Words that are grammar, not customer names or items.
 const STOPWORDS = new Set([
@@ -23,6 +28,11 @@ const STOPWORDS = new Set([
   "par", "se", "wala", "wali", "kilo", "kg", "gram", "liter", "litre",
   "packet", "dozen", "adad", "baad", "baqi", "de", "diye", "diya", "mil",
   "gaye", "gaya", "khaate", "khate", "the", "a", "an", "for", "of",
+  // Future-tense and filler words that used to leak into the item detail
+  // ("kal dega" -> detail "Kal dega") and a bare "bill" that used to be
+  // misread as a customer name.
+  "kal", "dega", "degi", "kar", "di", "kiye", "kiya", "wapas", "wapis",
+  "ada", "jama", "bill",
 ]);
 
 function extractAmount(text: string): { amount: number; rest: string } | null {
@@ -32,12 +42,22 @@ function extractAmount(text: string): { amount: number; rest: string } | null {
   const matches = [...text.matchAll(/(\d[\d,]*)\s*(kilo|kg|gram|liter|litre|packet|dozen|adad)?/g)];
   const money = matches.filter((m) => !m[2]);
   if (money.length > 0) {
-    const best = money.reduce((a, b) =>
-      Number(b[1].replace(/,/g, "")) > Number(a[1].replace(/,/g, "")) ? b : a,
-    );
+    // Partial payment ("1200 ka bill, 400 diye"): two money figures plus a
+    // paid word means the smaller figure is what actually changed hands.
+    const isPartialPayment =
+      money.length >= 2 && PAID_WORDS.some((w) => text.includes(w));
+    const best = money.reduce((a, b) => {
+      const av = Number(a[1].replace(/,/g, ""));
+      const bv = Number(b[1].replace(/,/g, ""));
+      return isPartialPayment ? (bv < av ? b : a) : bv > av ? b : a;
+    });
     const amount = Number(best[1].replace(/,/g, ""));
     if (amount > 0) {
-      return { amount, rest: text.replace(best[0], " ") };
+      // Remove every money figure so a leftover total cannot leak into the
+      // customer or detail.
+      let rest = text;
+      for (const m of money) rest = rest.replace(m[0], " ");
+      return { amount, rest };
     }
   }
   // Number words: "panch sau" = 500, "do hazaar" = 2000, "pachaas" = 50.
