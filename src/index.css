@@ -70,3 +70,14 @@ input {
 }
 .confirm h3 { margin: 0 0 10px; font-size: 17px; }
 .confirm .primary { width: auto; flex: 1; }
+.due-row { padding: 14px 0; border-top: 1px solid var(--line); }
+.due-row:first-child { border-top: 0; }
+.reminder {
+  background: #f0fdfa; border: 1px solid var(--line); border-radius: 12px;
+  padding: 10px 12px; font-size: 15px; margin: 10px 0;
+}
+a.primary.wa {
+  width: auto; margin-top: 0; padding: 10px 14px; font-size: 15px;
+  text-decoration: none; display: inline-block;
+}
+.small-chip { margin-top: 6px; padding: 5px 10px; font-size: 13px; }

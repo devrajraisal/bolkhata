@@ -8,7 +8,12 @@ export type LedgerEntry = {
   demo?: boolean;
 };
 
-// DEMO rows only — clearly labelled in the UI. Real entries are added by the shopkeeper.
+function daysAgo(days: number): string {
+  return new Date(Date.now() - days * 86_400_000).toISOString();
+}
+
+// DEMO rows only — clearly labelled in the UI. Dates are relative so the
+// follow-up ranking (oldest udhar first) is visible on any day.
 export const demoEntries: LedgerEntry[] = [
   {
     id: "demo-1",
@@ -16,7 +21,7 @@ export const demoEntries: LedgerEntry[] = [
     detail: "2 kilo cheeni",
     amount: 300,
     status: "credit",
-    createdAt: "2026-12-20T22:00:00+05:00",
+    createdAt: daysAgo(9),
     demo: true,
   },
   {
@@ -25,16 +30,25 @@ export const demoEntries: LedgerEntry[] = [
     detail: "500 ki cheeni",
     amount: 500,
     status: "credit",
-    createdAt: "2026-12-20T22:00:00+05:00",
+    createdAt: daysAgo(3),
     demo: true,
   },
   {
     id: "demo-3",
+    customer: "Ali",
+    detail: "atta 5 kilo",
+    amount: 650,
+    status: "credit",
+    createdAt: daysAgo(1),
+    demo: true,
+  },
+  {
+    id: "demo-4",
     customer: "Fatima",
     detail: "chai patti",
     amount: 250,
     status: "paid",
-    createdAt: "2026-12-20T22:00:00+05:00",
+    createdAt: daysAgo(2),
     demo: true,
   },
 ];
